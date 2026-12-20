@@ -42,6 +42,7 @@ def send_email(*, to, subject, template, context=None, from_email=None, reply_to
         "BRAND_NAME": settings.BRAND_NAME,
         "FRONTEND_URL": settings.FRONTEND_URL,
         "SUPPORT_EMAIL": settings.SUPPORT_EMAIL,
+        "LOGO_URL": settings.EMAIL_LOGO_URL,
         "YEAR": timezone.now().year,
         **(context or {}),
     }
