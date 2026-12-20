@@ -148,6 +148,7 @@ REST_FRAMEWORK = {
         "newsletter_subscribe": os.environ.get("NEWSLETTER_THROTTLE_RATE", "10/hour"),
         "newsletter_unsubscribe": "30/hour",
         "service_request_submit": os.environ.get("SERVICE_THROTTLE_RATE", "10/hour"),
+        "blog_read": os.environ.get("BLOG_THROTTLE_RATE", "120/min"),
     },
 }
 
@@ -190,6 +191,25 @@ FRONTEND_UNSUBSCRIBE_PATH = os.environ.get("FRONTEND_UNSUBSCRIBE_PATH", "/unsubs
 
 # --------------------------------------------------------------------------- cron
 CRON_SECRET_KEY = os.environ.get("CRON_SECRET_KEY", "")  # empty => cron endpoints refuse everything
+
+# --------------------------------------------------------------------------- blog
+FRONTEND_BLOG_PATH = os.environ.get("FRONTEND_BLOG_PATH", "/blog")
+NEWSLETTER_FROM_EMAIL = os.environ.get("NEWSLETTER_FROM_EMAIL", DEFAULT_FROM_EMAIL)
+
+BLOG_FETCH_ENABLED = env_bool("BLOG_FETCH_ENABLED", True)
+BLOG_AUTO_REFRESH = env_bool("BLOG_AUTO_REFRESH", True)
+BLOG_STALE_MINUTES = int(os.environ.get("BLOG_STALE_MINUTES", 90))
+BLOG_MAX_ARTICLE_AGE_DAYS = int(os.environ.get("BLOG_MAX_ARTICLE_AGE_DAYS", 3))
+BLOG_FETCH_RETENTION_DAYS = int(os.environ.get("BLOG_FETCH_RETENTION_DAYS", 14))
+BLOG_FETCH_MAX_PER_SOURCE = int(os.environ.get("BLOG_FETCH_MAX_PER_SOURCE", 8))
+BLOG_FETCH_MAX_NEW_PER_RUN = int(os.environ.get("BLOG_FETCH_MAX_NEW_PER_RUN", 60))
+BLOG_FETCH_TIMEOUT_SECONDS = int(os.environ.get("BLOG_FETCH_TIMEOUT_SECONDS", 8))
+BLOG_FETCH_WORKERS = int(os.environ.get("BLOG_FETCH_WORKERS", 8))
+BLOG_FETCHED_CONTENT_CHARS = int(os.environ.get("BLOG_FETCHED_CONTENT_CHARS", 600))
+BLOG_MANUAL_PIN_DAYS = int(os.environ.get("BLOG_MANUAL_PIN_DAYS", 14))
+BLOG_NEWSLETTER_RUN_SECONDS = int(os.environ.get("BLOG_NEWSLETTER_RUN_SECONDS", 20))
+GNEWS_API_KEY = os.environ.get("GNEWS_API_KEY", "").strip()
+GNEWS_MIN_INTERVAL_MINUTES = int(os.environ.get("GNEWS_MIN_INTERVAL_MINUTES", 30))
 
 # --------------------------------------------------------------------------- images (Cloudinary)
 # Single "API environment variable":  CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>
@@ -248,6 +268,9 @@ JAZZMIN_SETTINGS = {
         "newsletter": "fas fa-newspaper",
         "blog": "fas fa-pen-nib",
         "agreement": "fas fa-file-signature",
+        "blog.BlogPost": "fas fa-pen-nib",
+        "blog.NewsSource": "fas fa-rss",
+        "blog.NewsFetchRun": "fas fa-history",
     },
     "default_icon_parents": "fas fa-chevron-circle-right",
     "default_icon_children": "fas fa-circle",
