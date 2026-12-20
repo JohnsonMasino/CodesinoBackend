@@ -1,10 +1,7 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import ServiceRequestViewSet
+from django.urls import path
 
-router = DefaultRouter()
-router.register(r'services', ServiceRequestViewSet)
+from .views import ServiceRequestCreateView
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path("services/", ServiceRequestCreateView.as_view(), name="service-request-create"),
 ]

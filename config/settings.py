@@ -131,6 +131,10 @@ STORAGES = {
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+SUPPORT_WHATSAPP = os.environ.get("SUPPORT_WHATSAPP", "+2349036206457").strip()
+WHATSAPP_URL = "https://wa.me/" + "".join(ch for ch in SUPPORT_WHATSAPP if ch.isdigit())
+SERVICE_RESPONSE_HOURS = int(os.environ.get("SERVICE_RESPONSE_HOURS", 12))
+
 # --------------------------------------------------------------------------- DRF / OpenAPI
 # Views opt in to the {success, message, data} error envelope with
 # `get_exception_handler` (see contact/views.py). We will switch it on globally once every app is upgraded.
@@ -143,6 +147,7 @@ REST_FRAMEWORK = {
         "contact_submit": os.environ.get("CONTACT_THROTTLE_RATE", "10/hour"),
         "newsletter_subscribe": os.environ.get("NEWSLETTER_THROTTLE_RATE", "10/hour"),
         "newsletter_unsubscribe": "30/hour",
+        "service_request_submit": os.environ.get("SERVICE_THROTTLE_RATE", "10/hour"),
     },
 }
 
