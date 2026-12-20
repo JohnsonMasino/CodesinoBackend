@@ -1,0 +1,12 @@
+@"
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+staticfiles/
+node_modules/
+db.sqlite3
+.idea/
+.vscode/
+"@ | Set-Content -Encoding utf8 .gitignore
