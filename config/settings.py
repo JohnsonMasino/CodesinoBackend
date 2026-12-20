@@ -222,7 +222,7 @@ import cloudinary  # noqa: E402  (must come after the os.environ line above)
 
 cloudinary.config(secure=True)
 
-CLOUDINARY_FOLDER_ROOT = os.environ.get("CLOUDINARY_FOLDER_ROOT", "codesino").strip().strip("/")
+CLOUDINARY_FOLDER_ROOT = os.environ.get("CLOUDINARY_FOLDER_ROOT", "CodesinoDevelopment").strip().strip("/")
 CLOUDINARY_UPLOAD_TIMEOUT = int(os.environ.get("CLOUDINARY_UPLOAD_TIMEOUT", 60))
 IMAGE_UPLOAD_MAX_MB = int(os.environ.get("IMAGE_UPLOAD_MAX_MB", 5))
 
