@@ -16,6 +16,8 @@ django-extensions==3.2.3
 django-jazzmin==4.4.0
 djangorestframework==3.18.3
 drf-spectacular==0.30.0
+feedparser==6.0.14
+feedparser-sgmllib==2.1.0
 filelock==3.12.2
 gunicorn==23.0.0
 idna==3.6

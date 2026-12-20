@@ -32,7 +32,7 @@ def _html_to_text(html):
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-def send_email(*, to, subject, template, context=None, from_email=None, reply_to=None):
+def send_email(*, to, subject, template, context=None, from_email=None, reply_to=None, headers=None):
     recipients = [to] if isinstance(to, str) else [r for r in (to or []) if r]
     if not recipients:
         logger.warning("send_email skipped (no recipients): %s", subject)
@@ -64,6 +64,8 @@ def send_email(*, to, subject, template, context=None, from_email=None, reply_to
     data = {"from": sender, "to": recipients, "subject": subject, "text": text, "html": html}
     if reply_to:
         data["h:Reply-To"] = reply_to
+    for name, value in (headers or {}).items():
+        data[f"h:{name}"] = value
 
     try:
         response = requests.post(

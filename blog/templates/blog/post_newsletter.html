@@ -1,0 +1,36 @@
+{% extends "core/email_base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block preheader %}{{ post.excerpt|truncatechars:110 }}{% endblock %}
+{% block footer_note %}You're receiving this because you subscribed to the {{ BRAND_NAME }} newsletter. This mailbox is not monitored, so please don't reply. <a href="{{ unsubscribe_url }}" style="color:#6d28d9;text-decoration:underline;">Unsubscribe</a> at any time.{% endblock %}
+{% block logo %}{% include "core/email_logo.html" %}{% endblock %}
+{% block content %}
+<p style="margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6d28d9;">New on our blog</p>
+
+<!-- post widget -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px;border:1px solid #ede9fe;border-radius:12px;overflow:hidden;">
+  {% if image_url %}
+  <tr>
+    <td style="padding:0;line-height:0;font-size:0;">
+      <a href="{{ read_more_url }}"><img src="{{ image_url }}" alt="{{ post.title }}" width="536" style="display:block;width:100%;max-width:100%;height:auto;border:0;"></a>
+    </td>
+  </tr>
+  {% endif %}
+  <tr>
+    <td style="padding:22px 22px 24px;">
+      <p style="margin:0 0 10px;"><span style="display:inline-block;background-color:#ede9fe;color:#5b21b6;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:4px 10px;border-radius:12px;">{{ post.get_category_display }}</span></p>
+      <h1 style="margin:0 0 8px;font-size:22px;line-height:1.35;color:#3b0764;">{{ post.title }}</h1>
+      <p style="margin:0 0 14px;font-size:13px;color:#6b7280;">{{ post.published_at|date:"j M Y" }}{% if post.author %} &bull; {{ post.author }}{% endif %}</p>
+      <p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#4b5563;">{{ post.excerpt }}</p>
+      <table role="presentation" cellpadding="0" cellspacing="0">
+        <tr>
+          <td align="center" bgcolor="#6d28d9" style="background-color:#6d28d9;border-radius:8px;">
+            <a href="{{ read_more_url }}" style="display:inline-block;padding:12px 28px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">Read more</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<p style="margin:0;font-size:13px;color:#6b7280;">Thanks for following {{ BRAND_NAME }}.</p>
+{% endblock %}

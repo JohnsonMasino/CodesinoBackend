@@ -7,7 +7,7 @@ urlpatterns = [
     path("api/", include("contact.urls")),
     path("api/", include("service.urls")),
     path("api/", include("newsletter.urls")),
-    path("blog/", include("blog.urls")),  # will move under api/ when we upgrade the blog app
+    path("api/blog/", include("blog.urls")),
     path("api/", include("agreement.urls")),
 
     # Docs
