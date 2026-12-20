@@ -1,10 +1,8 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import SubscriptionViewSet
+from django.urls import path
 
-router = DefaultRouter()
-router.register(r'subscribe', SubscriptionViewSet)
+from .views import SubscribeView, UnsubscribeView
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path("subscribe/", SubscribeView.as_view(), name="newsletter-subscribe"),
+    path("unsubscribe/", UnsubscribeView.as_view(), name="newsletter-unsubscribe"),
 ]

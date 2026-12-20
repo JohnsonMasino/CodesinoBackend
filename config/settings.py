@@ -141,6 +141,8 @@ REST_FRAMEWORK = {
     "NUM_PROXIES": int(os.environ.get("REST_NUM_PROXIES", 1)),
     "DEFAULT_THROTTLE_RATES": {
         "contact_submit": os.environ.get("CONTACT_THROTTLE_RATE", "10/hour"),
+        "newsletter_subscribe": os.environ.get("NEWSLETTER_THROTTLE_RATE", "10/hour"),
+        "newsletter_unsubscribe": "30/hour",
     },
 }
 
@@ -173,6 +175,13 @@ ADMIN_NOTIFICATION_EMAILS = env_list("ADMIN_NOTIFICATION_EMAIL")
 SUPPORT_EMAIL = os.environ.get("SUPPORT_EMAIL", "").strip()
 # True: emails are sent in a background thread so API responses stay fast. False: send inline.
 EMAIL_SEND_ASYNC = env_bool("EMAIL_SEND_ASYNC", True)
+
+EMAIL_LOGO_URL = os.environ.get(
+    "EMAIL_LOGO_URL",
+    "https://res.cloudinary.com/wtrfabni/image/upload/v1797766860/codesino_logo.png",
+).strip()
+FRONTEND_UNSUBSCRIBE_PATH = os.environ.get("FRONTEND_UNSUBSCRIBE_PATH", "/unsubscribe")
+
 
 # --------------------------------------------------------------------------- cron
 CRON_SECRET_KEY = os.environ.get("CRON_SECRET_KEY", "")  # empty => cron endpoints refuse everything
