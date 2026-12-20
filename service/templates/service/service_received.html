@@ -1,0 +1,56 @@
+{% extends "core/email_base.html" %}
+{% block title %}We've received your service request{% endblock %}
+{% block preheader %}Thanks for choosing {{ BRAND_NAME }}. We'll reach out within {{ response_hours }} hours.{% endblock %}
+{% block footer_note %}You're receiving this because a service request was submitted on our website with this email address. This mailbox is not monitored, so please don't reply to this message. Our team will contact you directly from an @codesinodev.com address or on WhatsApp.{% endblock %}
+{% block logo %}{% include "core/email_logo.html" %}{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 8px;font-size:24px;line-height:1.3;color:#3b0764;">We've received your service request</h1>
+<p style="margin:0 0 20px;font-size:15px;color:#6b7280;">Reference <strong style="color:#6d28d9;">{{ service_request.reference }}</strong></p>
+
+<p style="margin:0 0 16px;">Hi {{ service_request.name }},</p>
+<p style="margin:0 0 24px;">Thank you for choosing {{ BRAND_NAME }}. We've received your request and our team is already reviewing the details. <strong>We will reach out to you within the next {{ response_hours }} hours</strong>, or you can also reach us on WhatsApp at <a href="{{ WHATSAPP_URL }}" style="color:#6d28d9;font-weight:600;text-decoration:none;">{{ SUPPORT_WHATSAPP }}</a>.</p>
+
+<!-- summary card -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px;background-color:#f5f3ff;border-left:4px solid #7c3aed;border-radius:8px;">
+  <tr>
+    <td style="padding:18px 20px;">
+      <p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6d28d9;">Your request</p>
+      <p style="margin:0 0 6px;font-size:14px;color:#111827;"><strong>Service:</strong> {{ service_request.service|default:"General enquiry" }}</p>
+      {% if service_request.budget %}<p style="margin:0 0 6px;font-size:14px;color:#111827;"><strong>Budget:</strong> {{ service_request.budget }}</p>{% endif %}
+      {% if service_request.phone %}<p style="margin:0 0 6px;font-size:14px;color:#111827;"><strong>Phone:</strong> {{ service_request.phone }}</p>{% endif %}
+      {% if service_request.whatsapp %}<p style="margin:0 0 6px;font-size:14px;color:#111827;"><strong>WhatsApp:</strong> {{ service_request.whatsapp }}</p>{% endif %}
+      <p style="margin:0 0 10px;font-size:14px;color:#111827;"><strong>Submitted:</strong> {{ service_request.submitted_at|date:"j M Y, H:i" }} UTC</p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:#4b5563;">{{ service_request.message|truncatechars:600|linebreaksbr }}</p>
+    </td>
+  </tr>
+</table>
+
+<!-- what happens next -->
+<p style="margin:0 0 12px;font-size:16px;font-weight:700;color:#3b0764;">What happens next</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
+  <tr>
+    <td width="36" valign="top" style="padding:0 0 12px;"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background-color:#7c3aed;color:#ffffff;text-align:center;font-size:13px;font-weight:700;">1</div></td>
+    <td valign="top" style="padding:2px 0 12px;font-size:14px;color:#374151;">Our team reviews your project details.</td>
+  </tr>
+  <tr>
+    <td width="36" valign="top" style="padding:0 0 12px;"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background-color:#7c3aed;color:#ffffff;text-align:center;font-size:13px;font-weight:700;">2</div></td>
+    <td valign="top" style="padding:2px 0 12px;font-size:14px;color:#374151;">We contact you within {{ response_hours }} hours by email, phone or WhatsApp.</td>
+  </tr>
+  <tr>
+    <td width="36" valign="top"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background-color:#7c3aed;color:#ffffff;text-align:center;font-size:13px;font-weight:700;">3</div></td>
+    <td valign="top" style="padding:2px 0 0;font-size:14px;color:#374151;">We agree on scope, timeline and next steps together.</td>
+  </tr>
+</table>
+
+<!-- whatsapp -->
+<p style="margin:0 0 12px;font-size:14px;text-align:center;color:#4b5563;">Need us sooner? Message us on WhatsApp.</p>
+<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto 28px;">
+  <tr>
+    <td align="center" bgcolor="#6d28d9" style="background-color:#6d28d9;border-radius:8px;">
+      <a href="{{ WHATSAPP_URL }}" style="display:inline-block;padding:13px 30px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">Chat on WhatsApp</a>
+    </td>
+  </tr>
+</table>
+
+<p style="margin:0;font-size:13px;color:#6b7280;">If you didn't submit this request, you can safely ignore this email.</p>
+{% endblock %}
