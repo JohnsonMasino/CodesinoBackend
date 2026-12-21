@@ -1,0 +1,28 @@
+{% extends "core/email_base.html" %}
+{% block title %}{{ campaign.subject }}{% endblock %}
+{% block preheader %}{{ campaign.headline }}{% endblock %}
+{% block footer_note %}You're receiving this because you subscribed to the {{ BRAND_NAME }} newsletter. This mailbox is not monitored, so please don't reply. <a href="{{ unsubscribe_url }}" style="color:#6d28d9;text-decoration:underline;">Unsubscribe</a> at any time.{% endblock %}
+{% block logo %}{% include "core/email_logo.html" %}{% endblock %}
+{% block content %}
+<h1 style="margin:0 0 16px;font-size:22px;line-height:1.35;color:#3b0764;">{{ campaign.headline }}</h1>
+{% if image_url %}<img src="{{ image_url }}" alt="{{ campaign.headline }}" width="536" style="display:block;width:100%;height:auto;border:0;border-radius:12px;margin:0 0 20px;">{% endif %}
+{{ campaign.body|linebreaks }}
+
+{% if offer_live %}
+<p style="margin:20px 0;padding:16px;background-color:#ede9fe;border-radius:12px;color:#3b0764;font-weight:700;">
+  {{ campaign.offer_text }}{% if campaign.offer_ends %}<br><span style="font-size:13px;font-weight:400;">Ends {{ campaign.offer_ends|date:"j M Y" }}</span>{% endif %}
+</p>
+{% endif %}
+
+{% for post in posts %}
+<p style="margin:0 0 20px;">
+  <a href="{% if post.source_type == 'manual' %}{{ post.public_url }}{% else %}{{ post.source_url }}{% endif %}" style="color:#5b21b6;font-weight:700;">{{ post.title }}</a><br>
+  <span style="font-size:13px;color:#6b7280;">{{ post.source_name }}</span><br>
+  {{ post.excerpt|truncatechars:160 }}
+</p>
+{% endfor %}
+
+{% if campaign.button_url %}
+<p style="margin:24px 0;"><a href="{{ campaign.button_url }}" style="display:inline-block;background-color:#6d28d9;border-radius:8px;padding:12px 28px;font-weight:600;color:#ffffff;text-decoration:none;">{{ campaign.button_text }}</a></p>
+{% endif %}
+{% endblock %}

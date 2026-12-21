@@ -37,3 +37,5 @@ class Subscription(models.Model):
 
     def __str__(self):
         return self.email
+
+from .campaign_models import Campaign, CampaignDelivery  # noqa: E402,F401

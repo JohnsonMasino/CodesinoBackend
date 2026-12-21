@@ -1,0 +1,6 @@
+{% extends "core/email_base.html" %}
+{% block content %}
+<p>{{ message }}</p>
+<p><strong>{{ campaign }}</strong></p>
+{% if admin_url %}<p><a href="{{ admin_url }}">Open in admin</a></p>{% endif %}
+{% endblock %}
