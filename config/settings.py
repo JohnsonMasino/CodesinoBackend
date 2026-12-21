@@ -210,6 +210,8 @@ BLOG_MANUAL_PIN_DAYS = int(os.environ.get("BLOG_MANUAL_PIN_DAYS", 14))
 BLOG_NEWSLETTER_RUN_SECONDS = int(os.environ.get("BLOG_NEWSLETTER_RUN_SECONDS", 20))
 GNEWS_API_KEY = os.environ.get("GNEWS_API_KEY", "").strip()
 GNEWS_MIN_INTERVAL_MINUTES = int(os.environ.get("GNEWS_MIN_INTERVAL_MINUTES", 30))
+NEWSLETTER_DAILY_LIMIT = int(os.environ.get("NEWSLETTER_DAILY_LIMIT", 80))  # leaves 20 of 100 for other email
+NEWSLETTER_RETRY_HOURS = int(os.environ.get("NEWSLETTER_RETRY_HOURS", 6))
 
 # --------------------------------------------------------------------------- images (Cloudinary)
 # Single "API environment variable":  CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>

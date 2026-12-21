@@ -62,3 +62,5 @@ class SubscriptionAdmin(admin.ModelAdmin):
                 sent += 1
         level = messages.SUCCESS if sent == active.count() else messages.WARNING
         self.message_user(request, f"Sent {sent} of {active.count()} email(s). Unsubscribed addresses are skipped.", level=level)
+
+from . import campaign_admin  # noqa: E402,F401

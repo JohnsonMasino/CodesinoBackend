@@ -13,6 +13,8 @@ from newsletter.models import Subscription
 from . import emails
 from .models import BlogPost, BlogSourceType, PostNotification
 
+from newsletter.quota import remaining_today
+
 logger = logging.getLogger(__name__)
 
 LOCK_SECONDS = 120
@@ -83,16 +85,19 @@ def _claim(post_id):
     return updated == 1
 
 
-def _remaining(post, attempted_ids):
+def _pending(post):
     done = PostNotification.objects.filter(post=post).filter(
         Q(status=PostNotification.Status.SENT) | Q(attempts__gte=MAX_ATTEMPTS)
     ).values("subscription_id")
-    return (
-        Subscription.objects.filter(is_active=True)
-        .exclude(pk__in=done)
-        .exclude(pk__in=attempted_ids)
-        .order_by("pk")
-    )
+    return Subscription.objects.filter(is_active=True).exclude(pk__in=done)
+
+
+def _remaining(post, attempted_ids):
+    recent = PostNotification.objects.filter(
+        post=post, status=PostNotification.Status.FAILED,
+        updated_at__gte=timezone.now() - timedelta(hours=settings.NEWSLETTER_RETRY_HOURS),
+    ).values("subscription_id")
+    return _pending(post).exclude(pk__in=recent).exclude(pk__in=attempted_ids).order_by("pk")
 
 
 def process_post_newsletter(post_id, max_seconds=None):
@@ -113,9 +118,10 @@ def process_post_newsletter(post_id, max_seconds=None):
             return {"post_id": post_id, "claimed": True, "skipped": "post is not published"}
 
         while True:
-            batch = list(_remaining(post, attempted)[:CHUNK_SIZE])
+            size = min(CHUNK_SIZE, remaining_today())
+            batch = list(_remaining(post, attempted)[:size]) if size else []
             if not batch:
-                completed = True
+                completed = not _pending(post).exists()
                 break
             for subscription in batch:
                 attempted.add(subscription.pk)

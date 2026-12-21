@@ -15,6 +15,8 @@ from . import docs, fetcher, selectors, services
 from .models import BlogCategory, BlogPost, BlogSourceType
 from .serializers import BlogListFilterSerializer, BlogPostDetailSerializer, BlogPostListSerializer
 
+from newsletter.campaigns import process_due_campaigns
+
 TAG = "Blog"
 PAGE_PARAMS = [
     OpenApiParameter("page", int, description="Page number (default 1)."),
@@ -185,5 +187,7 @@ class SendNewslettersCronView(_CronView):
         },
     )
     def post(self, request):
-        results = services.process_pending_newsletters(max_seconds=settings.BLOG_NEWSLETTER_RUN_SECONDS)
-        return success_response({"posts": results}, message="Processed pending newsletters.")
+        seconds = settings.BLOG_NEWSLETTER_RUN_SECONDS
+        campaigns = process_due_campaigns(max_seconds=seconds)
+        results = services.process_pending_newsletters(max_seconds=seconds)
+        return success_response({"posts": results, "campaigns": campaigns}, message="Processed pending newsletters.")
