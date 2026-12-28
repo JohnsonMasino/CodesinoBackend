@@ -198,7 +198,7 @@ NEWSLETTER_FROM_EMAIL = os.environ.get("NEWSLETTER_FROM_EMAIL", DEFAULT_FROM_EMA
 
 BLOG_FETCH_ENABLED = env_bool("BLOG_FETCH_ENABLED", True)
 BLOG_AUTO_REFRESH = env_bool("BLOG_AUTO_REFRESH", True)
-BLOG_STALE_MINUTES = int(os.environ.get("BLOG_STALE_MINUTES", 90))
+BLOG_STALE_MINUTES = int(os.environ.get("BLOG_STALE_MINUTES", 240))
 BLOG_MAX_ARTICLE_AGE_DAYS = int(os.environ.get("BLOG_MAX_ARTICLE_AGE_DAYS", 3))
 BLOG_FETCH_RETENTION_DAYS = int(os.environ.get("BLOG_FETCH_RETENTION_DAYS", 14))
 BLOG_FETCH_MAX_PER_SOURCE = int(os.environ.get("BLOG_FETCH_MAX_PER_SOURCE", 8))
@@ -303,7 +303,7 @@ JAZZMIN_UI_TWEAKS = {
     "sidebar_nav_legacy_style": False,
     "sidebar_nav_flat_style": False,
     "theme": "default",
-    "dark_mode_theme": "auto",
+    "default_theme_mode": "auto",
     "button_classes": {
         "primary": "btn-primary",
         "secondary": "btn-secondary",
