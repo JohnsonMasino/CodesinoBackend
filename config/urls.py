@@ -1,8 +1,14 @@
 from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
+from django.http import HttpResponse
+
+def health(request):
+    return HttpResponse("ok")
 
 urlpatterns = [
+    path("health/", health),
+    
     path("admin/", admin.site.urls),
     path("api/", include("contact.urls")),
     path("api/", include("service.urls")),
